@@ -6,6 +6,7 @@ class PostForm(ModelForm):
         model = Post
         # fields = '__all__'
         fields = ('content', 'image', )
+        # exclude = ('user', 'like_users', )
 
 
 class CommentForm(ModelForm):
