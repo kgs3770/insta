@@ -12,3 +12,7 @@ class User(AbstractUser):
     # post_set (FK)
     # comment_set
     # post_set => like_posts (MMF)
+    followings = models.ManyToManyField('self', related_name='followers', symmetrical=False)
+    # followers = 
+    
+
