@@ -94,6 +94,16 @@ def like_async(request, id):
     }
     return JsonResponse(context)
 
+
+def search(request):
+    query = reqeust.GET.get('query')
+    posts = Post.objects.filter(title__contains=query)
+
+    context = {
+        'posts': posts
+    }
+
+    return render(reqeust, 'search.html', context)
     
 
     
